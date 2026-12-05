@@ -75,6 +75,7 @@
 //! | `frunk`          | Enables `FromRow` for `frunk::Hlist!` types          | 🔴      |
 //! | `derive`         | Enables [`FromValue` and `FromRow` derive macros][2] | 🟢      |
 //! | `binlog`         | Binlog-related functionality                         | 🔴      |
+//! | `crypto`         | Password scrambles and RSA password encryption (sha1, sha2) | 🟢      |
 //! | `client_ed25519` | Enables [ed25519] authentication plugin support      | 🔴      |   
 //!
 //! [ed25519]: https://mariadb.com/kb/en/authentication-plugin-ed25519/
@@ -501,6 +502,8 @@ macro_rules! params {
 
 pub mod collations;
 pub mod constants;
+#[cfg(feature = "crypto")]
+#[cfg_attr(docsrs, doc(cfg(feature = "crypto")))]
 pub mod crypto;
 pub mod io;
 pub mod misc;
@@ -510,6 +513,8 @@ pub mod packets;
 pub mod params;
 pub mod proto;
 pub mod row;
+#[cfg(feature = "crypto")]
+#[cfg_attr(docsrs, doc(cfg(feature = "crypto")))]
 pub mod scramble;
 pub mod value;
 

@@ -18,6 +18,7 @@ use std::{
 };
 
 use crate::collations::CollationId;
+#[cfg(feature = "crypto")]
 use crate::scramble::create_response_for_ed25519;
 use crate::{
     constants::{
@@ -1335,6 +1336,8 @@ impl<'a> AuthPlugin<'a> {
     /// # Panic
     ///
     /// * [`AuthPlugin::Ed25519`] will panic if `client_ed25519` feature is disabled.
+    #[cfg(feature = "crypto")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "crypto")))]
     pub fn gen_data<'b>(&self, pass: Option<&'b str>, nonce: &[u8]) -> Option<AuthPluginData<'b>> {
         use super::scramble::{scramble_323, scramble_native, scramble_sha256};
 

@@ -49,8 +49,8 @@ num-bigint = { version = "0.4" }
 num-traits = { version = "0.2", features = ["i128"] }
 regex = "1.5"
 rust_decimal = { version = "1.0", optional = true }
-sha1 = "0.10"
-sha2 = "0.10"
+sha1 = { version = "0.10", optional = true }
+sha2 = { version = "0.10", optional = true }
 thiserror = "2"
 time = { version = "0.3", default-features = false, features = [
     "parsing",
@@ -87,8 +87,9 @@ strip = "debuginfo"
 incremental = false
 
 [features]
-default = ["flate2/zlib", "derive"]
-test = ["derive", "time", "bindgen", "dep:cc", "dep:cmake", "dep:subprocess"]
+default = ["flate2/zlib", "derive", "crypto"]
+crypto = ["dep:sha1", "dep:sha2"]
+test = ["derive", "crypto", "time", "bindgen", "dep:cc", "dep:cmake", "dep:subprocess"]
 derive = ["mysql-common-derive"]
 binlog = ["bitvec", "dep:zstd"]
 nightly = ["test"]
@@ -99,7 +100,7 @@ chrono = ['dep:chrono']
 frunk = ['dep:frunk']
 rust_decimal = ['dep:rust_decimal']
 time = ['dep:time']
-client_ed25519 = ['dep:curve25519-dalek']
+client_ed25519 = ["crypto", "dep:curve25519-dalek"]
 
 [package.metadata.docs.rs]
 rustdoc-args = ["--cfg", "docsrs"]
@@ -111,6 +112,7 @@ features = [
     "chrono",
     "bigdecimal",
     "derive",
+    "crypto",
     "binlog",
     "frunk",
 ]
